@@ -1,0 +1,137 @@
+{
+  "type": "record",
+  "name": "LabResult",
+  "namespace": "com.healthcare.clinical",
+  "doc": "Schema for laboratory test results",
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "string",
+      "doc": "Unique identifier for this lab result"
+    },
+    {
+      "name": "patient_id",
+      "type": "string",
+      "doc": "Patient identifier (MRN)"
+    },
+    {
+      "name": "encounter_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Associated encounter identifier"
+    },
+    {
+      "name": "order_id",
+      "type": "string",
+      "doc": "Lab order identifier"
+    },
+    {
+      "name": "specimen_id",
+      "type": "string",
+      "doc": "Specimen identifier"
+    },
+    {
+      "name": "test_code",
+      "type": "string",
+      "doc": "LOINC code for the test"
+    },
+    {
+      "name": "test_name",
+      "type": "string",
+      "doc": "Human-readable test name"
+    },
+    {
+      "name": "result_value",
+      "type": ["null", "float"],
+      "default": null,
+      "doc": "Numeric result value"
+    },
+    {
+      "name": "result_text",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Text result for non-numeric tests"
+    },
+    {
+      "name": "unit",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Unit of measurement"
+    },
+    {
+      "name": "reference_range_low",
+      "type": ["null", "float"],
+      "default": null,
+      "doc": "Lower bound of reference range"
+    },
+    {
+      "name": "reference_range_high",
+      "type": ["null", "float"],
+      "default": null,
+      "doc": "Upper bound of reference range"
+    },
+    {
+      "name": "abnormal_flag",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Abnormality indicator (L, H, LL, HH, N)"
+    },
+    {
+      "name": "critical_flag",
+      "type": "boolean",
+      "default": false,
+      "doc": "Indicates if result is critical"
+    },
+    {
+      "name": "collection_timestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Specimen collection timestamp"
+    },
+    {
+      "name": "result_timestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Result availability timestamp"
+    },
+    {
+      "name": "ordering_provider_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Provider who ordered the test"
+    },
+    {
+      "name": "performing_lab_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Lab facility that performed the test"
+    },
+    {
+      "name": "status",
+      "type": {
+        "type": "enum",
+        "name": "LabResultStatus",
+        "symbols": ["PRELIMINARY", "FINAL", "CORRECTED", "CANCELLED"]
+      },
+      "doc": "Result status"
+    },
+    {
+      "name": "source_system",
+      "type": "string",
+      "doc": "Source LIS/EHR system identifier"
+    },
+    {
+      "name": "metadata",
+      "type": ["null", {
+        "type": "map",
+        "values": "string"
+      }],
+      "default": null,
+      "doc": "Additional metadata"
+    }
+  ]
+}

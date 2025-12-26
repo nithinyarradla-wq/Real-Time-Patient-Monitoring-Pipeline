@@ -1,0 +1,176 @@
+{
+  "type": "record",
+  "name": "AdmissionEvent",
+  "namespace": "com.healthcare.clinical",
+  "doc": "Schema for patient admission/discharge/transfer events",
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "string",
+      "doc": "Unique identifier for this ADT event"
+    },
+    {
+      "name": "patient_id",
+      "type": "string",
+      "doc": "Patient identifier (MRN)"
+    },
+    {
+      "name": "encounter_id",
+      "type": "string",
+      "doc": "Encounter identifier"
+    },
+    {
+      "name": "event_type",
+      "type": {
+        "type": "enum",
+        "name": "ADTEventType",
+        "symbols": ["ADMISSION", "DISCHARGE", "TRANSFER", "REGISTRATION", "PRE_ADMISSION"]
+      },
+      "doc": "Type of ADT event"
+    },
+    {
+      "name": "event_timestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Event timestamp"
+    },
+    {
+      "name": "patient_class",
+      "type": {
+        "type": "enum",
+        "name": "PatientClass",
+        "symbols": ["INPATIENT", "OUTPATIENT", "EMERGENCY", "OBSERVATION", "RECURRING"]
+      },
+      "doc": "Patient classification"
+    },
+    {
+      "name": "admission_type",
+      "type": ["null", {
+        "type": "enum",
+        "name": "AdmissionType",
+        "symbols": ["ELECTIVE", "EMERGENCY", "URGENT", "NEWBORN", "TRAUMA"]
+      }],
+      "default": null,
+      "doc": "Type of admission"
+    },
+    {
+      "name": "facility_id",
+      "type": "string",
+      "doc": "Facility identifier"
+    },
+    {
+      "name": "unit_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Unit/ward identifier"
+    },
+    {
+      "name": "bed_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Bed assignment"
+    },
+    {
+      "name": "attending_provider_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Attending physician ID"
+    },
+    {
+      "name": "admitting_provider_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Admitting physician ID"
+    },
+    {
+      "name": "primary_diagnosis_code",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Primary ICD-10 diagnosis code"
+    },
+    {
+      "name": "primary_diagnosis_description",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Primary diagnosis description"
+    },
+    {
+      "name": "secondary_diagnoses",
+      "type": ["null", {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "DiagnosisCode",
+          "fields": [
+            {"name": "code", "type": "string"},
+            {"name": "description", "type": ["null", "string"], "default": null}
+          ]
+        }
+      }],
+      "default": null,
+      "doc": "Secondary diagnoses"
+    },
+    {
+      "name": "chief_complaint",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Chief complaint text"
+    },
+    {
+      "name": "acuity_level",
+      "type": ["null", "int"],
+      "default": null,
+      "doc": "ESI acuity level (1-5)"
+    },
+    {
+      "name": "isolation_required",
+      "type": "boolean",
+      "default": false,
+      "doc": "Isolation precautions required"
+    },
+    {
+      "name": "previous_unit_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Previous unit (for transfers)"
+    },
+    {
+      "name": "discharge_disposition",
+      "type": ["null", {
+        "type": "enum",
+        "name": "DischargeDisposition",
+        "symbols": ["HOME", "HOME_HEALTH", "SNF", "REHAB", "LTAC", "HOSPICE", "AMA", "EXPIRED", "TRANSFER"]
+      }],
+      "default": null,
+      "doc": "Discharge disposition (for discharge events)"
+    },
+    {
+      "name": "length_of_stay_hours",
+      "type": ["null", "float"],
+      "default": null,
+      "doc": "Length of stay in hours (for discharge events)"
+    },
+    {
+      "name": "insurance_type",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Primary insurance type"
+    },
+    {
+      "name": "source_system",
+      "type": "string",
+      "doc": "Source ADT system identifier"
+    },
+    {
+      "name": "metadata",
+      "type": ["null", {
+        "type": "map",
+        "values": "string"
+      }],
+      "default": null,
+      "doc": "Additional metadata"
+    }
+  ]
+}

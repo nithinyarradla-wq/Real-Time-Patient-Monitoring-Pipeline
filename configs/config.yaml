@@ -1,0 +1,175 @@
+# Clinical Risk Scoring Pipeline Configuration
+# Health Care Data Engineering Platform
+
+project:
+  name: "clinical-risk-scoring"
+  environment: "dev"  # dev, staging, prod
+
+gcp:
+  project_id: "health-care-analytics"
+  region: "us-central1"
+  zone: "us-central1-a"
+
+# Pub/Sub Configuration
+pubsub:
+  topics:
+    vitals: "clinical-vitals-events"
+    labs: "clinical-lab-results"
+    admissions: "patient-admissions"
+    risk_scores: "patient-risk-scores"
+    alerts: "clinical-alerts"
+  subscriptions:
+    vitals_sub: "clinical-vitals-events-sub"
+    labs_sub: "clinical-lab-results-sub"
+    admissions_sub: "patient-admissions-sub"
+
+# Cloud Storage Configuration
+storage:
+  raw_bucket: "health-care-raw-data"
+  staging_bucket: "health-care-staging"
+  processed_bucket: "health-care-processed"
+  ml_artifacts_bucket: "health-care-ml-artifacts"
+  paths:
+    vitals: "raw/vitals/"
+    labs: "raw/labs/"
+    admissions: "raw/admissions/"
+    features: "processed/features/"
+
+# BigQuery Configuration
+bigquery:
+  dataset_raw: "clinical_raw"
+  dataset_staging: "clinical_staging"
+  dataset_warehouse: "clinical_warehouse"
+  dataset_ml: "clinical_ml"
+  dataset_features: "feature_store"
+  tables:
+    # Dimension tables
+    dim_patient: "dim_patient"
+    dim_provider: "dim_provider"
+    dim_facility: "dim_facility"
+    dim_diagnosis: "dim_diagnosis"
+    dim_procedure: "dim_procedure"
+    dim_date: "dim_date"
+    # Fact tables
+    fact_vitals: "fact_vitals"
+    fact_labs: "fact_labs"
+    fact_encounters: "fact_encounters"
+    fact_medications: "fact_medications"
+    fact_risk_scores: "fact_risk_scores"
+    # Feature tables
+    patient_features: "patient_features"
+    vitals_features: "vitals_features"
+    labs_features: "labs_features"
+
+# Dataflow Configuration
+dataflow:
+  temp_location: "gs://health-care-staging/dataflow/temp"
+  staging_location: "gs://health-care-staging/dataflow/staging"
+  max_workers: 10
+  machine_type: "n1-standard-4"
+  streaming:
+    window_duration: 300  # 5 minutes
+    allowed_lateness: 60  # 1 minute
+
+# Vertex AI Configuration
+vertex_ai:
+  staging_bucket: "gs://health-care-ml-artifacts/vertex-staging"
+  model_registry: "clinical-risk-models"
+  endpoints:
+    sepsis_risk: "sepsis-risk-endpoint"
+    icu_transfer: "icu-transfer-endpoint"
+    deterioration: "patient-deterioration-endpoint"
+  training:
+    machine_type: "n1-standard-8"
+    accelerator_type: "NVIDIA_TESLA_T4"
+    accelerator_count: 1
+
+# Feature Store Configuration
+feature_store:
+  entity_type: "patient"
+  feature_groups:
+    vitals:
+      - heart_rate_mean_24h
+      - heart_rate_std_24h
+      - bp_systolic_mean_24h
+      - bp_diastolic_mean_24h
+      - temperature_max_24h
+      - respiratory_rate_mean_24h
+      - spo2_min_24h
+    labs:
+      - wbc_latest
+      - lactate_latest
+      - creatinine_latest
+      - bilirubin_latest
+      - platelet_count_latest
+    demographics:
+      - age
+      - gender
+      - bmi
+      - comorbidity_count
+
+# Risk Scoring Configuration
+risk_scoring:
+  models:
+    sepsis:
+      threshold_low: 0.3
+      threshold_medium: 0.6
+      threshold_high: 0.8
+    icu_transfer:
+      threshold_low: 0.25
+      threshold_medium: 0.5
+      threshold_high: 0.75
+    deterioration:
+      threshold_low: 0.2
+      threshold_medium: 0.5
+      threshold_high: 0.7
+  alert_rules:
+    - name: "Critical Risk Alert"
+      condition: "score >= 0.8"
+      severity: "critical"
+      notify: ["clinical_team", "on_call_physician"]
+    - name: "High Risk Alert"
+      condition: "score >= 0.6"
+      severity: "high"
+      notify: ["clinical_team"]
+
+# Data Quality Configuration
+data_quality:
+  vitals:
+    heart_rate:
+      min: 20
+      max: 300
+    bp_systolic:
+      min: 40
+      max: 300
+    bp_diastolic:
+      min: 20
+      max: 200
+    temperature:
+      min: 90.0
+      max: 110.0
+    spo2:
+      min: 0
+      max: 100
+  freshness:
+    max_delay_minutes: 15
+
+# Airflow Configuration
+airflow:
+  dag_schedule:
+    feature_pipeline: "0 */4 * * *"  # Every 4 hours
+    model_training: "0 0 * * 0"  # Weekly on Sunday
+    data_quality: "0 * * * *"  # Hourly
+    batch_ingestion: "0 2 * * *"  # Daily at 2 AM
+
+# Monitoring Configuration
+monitoring:
+  metrics:
+    - pipeline_latency
+    - records_processed
+    - data_quality_score
+    - model_prediction_latency
+    - alert_count
+  alerting:
+    slack_webhook: "${SLACK_WEBHOOK_URL}"
+    pagerduty_key: "${PAGERDUTY_KEY}"

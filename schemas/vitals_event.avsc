@@ -1,0 +1,116 @@
+{
+  "type": "record",
+  "name": "VitalsEvent",
+  "namespace": "com.healthcare.clinical",
+  "doc": "Schema for patient vital signs events",
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "string",
+      "doc": "Unique identifier for this event"
+    },
+    {
+      "name": "patient_id",
+      "type": "string",
+      "doc": "Patient identifier (MRN)"
+    },
+    {
+      "name": "encounter_id",
+      "type": "string",
+      "doc": "Current encounter/admission identifier"
+    },
+    {
+      "name": "timestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Event timestamp in milliseconds since epoch"
+    },
+    {
+      "name": "facility_id",
+      "type": "string",
+      "doc": "Facility identifier where vitals were recorded"
+    },
+    {
+      "name": "unit_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Unit/ward identifier"
+    },
+    {
+      "name": "device_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Device identifier for automated readings"
+    },
+    {
+      "name": "heart_rate",
+      "type": ["null", "float"],
+      "default": null,
+      "doc": "Heart rate in beats per minute"
+    },
+    {
+      "name": "bp_systolic",
+      "type": ["null", "float"],
+      "default": null,
+      "doc": "Systolic blood pressure in mmHg"
+    },
+    {
+      "name": "bp_diastolic",
+      "type": ["null", "float"],
+      "default": null,
+      "doc": "Diastolic blood pressure in mmHg"
+    },
+    {
+      "name": "temperature",
+      "type": ["null", "float"],
+      "default": null,
+      "doc": "Body temperature in Fahrenheit"
+    },
+    {
+      "name": "respiratory_rate",
+      "type": ["null", "float"],
+      "default": null,
+      "doc": "Respiratory rate in breaths per minute"
+    },
+    {
+      "name": "spo2",
+      "type": ["null", "float"],
+      "default": null,
+      "doc": "Oxygen saturation percentage"
+    },
+    {
+      "name": "pain_score",
+      "type": ["null", "int"],
+      "default": null,
+      "doc": "Pain score (0-10 scale)"
+    },
+    {
+      "name": "consciousness_level",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Level of consciousness (AVPU scale)"
+    },
+    {
+      "name": "recorded_by",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Provider ID who recorded the vitals"
+    },
+    {
+      "name": "source_system",
+      "type": "string",
+      "doc": "Source EHR system identifier"
+    },
+    {
+      "name": "metadata",
+      "type": ["null", {
+        "type": "map",
+        "values": "string"
+      }],
+      "default": null,
+      "doc": "Additional metadata key-value pairs"
+    }
+  ]
+}
