@@ -2,14 +2,14 @@
 
 A scalable data engineering platform for AI/ML-driven predictive risk scoring and real-time patient monitoring, designed for healthcare analytics at scale.
 
-## 🎯 Project Overview
+## Project Overview
 
 This platform ingests clinical and operational data to support:
 - **Predictive Risk Scoring**: Sepsis, ICU transfer, and patient deterioration prediction
 - **Real-Time Alerts**: Proactive identification of high-risk patients
 - **Cohort Analytics**: Population health metrics and longitudinal dashboards
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
